@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: radial-gradient(circle at top, #fff1eb, #ace0f9);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", sans-serif;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  animation: fadeIn 1.8s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(25px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* CAKE */
+.cake-wrapper {
+  position: relative;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.cake {
+  width: 300px;
+  animation: float 2s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+
+.flame {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 8px;
+  height: 12px;
+  background: radial-gradient(circle, #ffeaa7, #fdcb6e, #e17055);
+  border-radius: 50%;
+  animation: flicker 0.8s infinite alternate;
+}
+
+@keyframes flicker {
+  from { transform: translateX(-50%) scale(1); opacity: 0.9; }
+  to { transform: translateX(-50%) scale(1.15); opacity: 1; }
+}
+
+/* TEXT */
+.age {
+  margin-top: 20px;
+  font-size: 2.4em;
+  font-weight: 600;
+  color: #2d3436;
+  opacity: 0;
+  animation: showText 1s ease forwards;
+  animation-delay: 1.4s;
+}
+
+.message {
+  margin-top: 8px;
+  font-size: 0.95em;
+  color: #636e72;
+  opacity: 0;
+  animation: showText 1s ease forwards;
+  animation-delay: 2.2s;
+}
+
+.hint {
+  margin-top: 20px;
+  font-size: 0.85em;
+  color: #7f8c8d;
+  opacity: 0;
+  animation: showText 1s ease forwards;
+  animation-delay: 3s;
+}
+
+@keyframes showText {
+  to { opacity: 1; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- MUSIK -->
+<audio id="bgMusic" autoplay loop muted>
+    <source src="music/song.mp3" type="audio/mpeg">
+  </audio>
+
+<div class="container">
+  <div class="cake-wrapper" onclick="enter()">
+    <img src="images/cake.png" alt="Birthday Cake" class="cake">
+  </div>
+
+  <div class="message">tahun kamu bertahan dan bertumbuh</div>
+  <div class="hint">klik kuenya</div>
+</div>
+
+<script>
+const music = document.getElementById("bgMusic");
+music.muted = false;
+music.volume = 0.3;
+
+function enter() {
+  document.body.style.transition = "opacity 0.9s ease";
+  document.body.style.opacity = 0;
+
+  setTimeout(() => {
+    window.location.href = "letter.html";
+  }, 900);
+}
+</script>
+
+</body>
+</html>

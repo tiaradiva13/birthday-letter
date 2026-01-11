@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 24th Birthday</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #333;
+      line-height: 1.6;
+      background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 50%, #f0f4f8 100%);
+      position: relative;
+      overflow-x: hidden;
+      animation: fadeIn 1s ease-in-out;
+    }
+
+    /* Background Animations - Floating Elements */
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255, 182, 193, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(173, 216, 230, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 228, 196, 0.1) 0%, transparent 50%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 1.5em;
+      color: rgba(255, 105, 180, 0.3);
+      animation: floatUp 8s linear infinite;
+    }
+
+    .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+    .heart:nth-child(2) { left: 20%; animation-delay: 2s; }
+    .heart:nth-child(3) { left: 30%; animation-delay: 4s; }
+    .heart:nth-child(4) { left: 40%; animation-delay: 6s; }
+    .heart:nth-child(5) { left: 50%; animation-delay: 1s; }
+    .heart:nth-child(6) { left: 60%; animation-delay: 3s; }
+    .heart:nth-child(7) { left: 70%; animation-delay: 5s; }
+    .heart:nth-child(8) { left: 80%; animation-delay: 7s; }
+
+    @keyframes floatUp {
+      0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+    }
+
+    .sparkles {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .sparkle {
+      position: absolute;
+      font-size: 1em;
+      color: rgba(255, 215, 0, 0.4);
+      animation: twinkle 3s ease-in-out infinite;
+    }
+
+    .sparkle:nth-child(1) { top: 20%; left: 15%; animation-delay: 0s; }
+    .sparkle:nth-child(2) { top: 40%; left: 25%; animation-delay: 1s; }
+    .sparkle:nth-child(3) { top: 60%; left: 35%; animation-delay: 2s; }
+    .sparkle:nth-child(4) { top: 30%; left: 45%; animation-delay: 0.5s; }
+    .sparkle:nth-child(5) { top: 50%; left: 55%; animation-delay: 1.5s; }
+    .sparkle:nth-child(6) { top: 70%; left: 65%; animation-delay: 2.5s; }
+    .sparkle:nth-child(7) { top: 25%; left: 75%; animation-delay: 1s; }
+    .sparkle:nth-child(8) { top: 45%; left: 85%; animation-delay: 2s; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 0; transform: scale(0.5); }
+      50% { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* LETTER */
+    .letter {
+      min-height: 100vh;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .letter h1 {
+      font-size: 2.5em;
+      margin-bottom: 20px;
+      color: #2c3e50;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    }
+
+    .letter p {
+      max-width: 600px;
+      margin: 0 auto 15px;
+      font-size: 1.1em;
+    }
+
+    .hint {
+      margin-top: 40px;
+      font-size: 0.9em;
+      color: #7f8c8d;
+      animation: gentleFloat 3s ease-in-out infinite;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(5px); }
+    }
+
+    /* MESSAGES */
+    .messages {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px 20px 0 0;
+      padding: 40px 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    .messages h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2em;
+      color: #34495e;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      gap: 15px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: #ecf0f1;
+      height: 80px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 500;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid #bdc3c7;
+    }
+
+    .card:hover {
+      transform: translateY(-3px) scale(1.05);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+      background: #d5dbdb;
+    }
+
+    /* GALLERY */
+    .gallery h2 {
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2em;
+      color: #2c3e50;
+    }
+
+    .gallery-note {
+      text-align: center;
+      margin-bottom: 40px;
+      font-size: 1em;
+      color: #7f8c8d;
+    }
+
+    .photos {
+      display: flex;
+      flex-direction: column;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .memory {
+      text-align: center;
+    }
+
+    .memory img {
+      width: 100%;
+      max-width: 400px;
+      border-radius: 12px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .memory img:hover {
+      transform: scale(1.02) rotate(1deg);
+    }
+
+    .caption {
+      margin-top: 10px;
+      font-size: 0.95em;
+      color: #7f8c8d;
+      max-width: 400px;
+    }
+
+    /* CLOSING */
+    .closing {
+      text-align: center;
+      padding: 80px 20px;
+    }
+
+    .closing h2 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #2c3e50;
+    }
+
+    .closing p {
+      max-width: 500px;
+      margin: 0 auto;
+      font-size: 1.1em;
+    }
+
+    /* MUSIC CONTROLS */
+    .music-controls {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 50px;
+      padding: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      z-index: 10;
+    }
+
+    .music-controls button {
+      border: none;
+      background: #3498db;
+      color: white;
+      padding: 8px 12px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background 0.2s ease;
+    }
+
+    .music-controls button:hover {
+      background: #2980b9;
+    }
+
+    /* POPUP */
+    .popup {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+      z-index: 1000;
+    }
+
+    .popup.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .popup-content {
+      background: #fff;
+      padding: 25px;
+      border-radius: 15px;
+      max-width: 300px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      animation: slideIn 0.3s ease;
+    }
+
+    @keyframes slideIn {
+      from { transform: translateY(-20px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    .popup-content button {
+      border: none;
+      background: #3498db;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 15px;
+      transition: background 0.2s ease;
+    }
+
+    .popup-content button:hover {
+      background: #2980b9;
+    }
+
+    @media (max-width: 600px) {
+      .letter h1 { font-size: 2em; }
+      .cards { grid-template-columns: repeat(auto-fill, minmax(60px, 1fr)); }
+      .memory img { max-width: 100%; }
+      .heart, .sparkle { font-size: 1em; }
+      .music-controls { bottom: 10px; right: 10px; }
+    }
+    .light-opening {
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(circle at center, #2c3e50, #1a252f);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 9999;
+    transition: opacity 1.2s ease;
+    }
+
+    .light-wrapper {
+    text-align: center;
+    }
+
+    .light-circle {
+    width: 90px;
+    height: 90px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #ffeaa7, #fbc531);
+    box-shadow: 0 0 25px rgba(255, 234, 167, 0.8);
+    cursor: pointer;
+    animation: glow 2.5s infinite;
+    }
+
+    @keyframes glow {
+    0% { box-shadow: 0 0 15px rgba(255, 234, 167, 0.5); }
+    50% { box-shadow: 0 0 35px rgba(255, 234, 167, 1); }
+    100% { box-shadow: 0 0 15px rgba(255, 234, 167, 0.5); }
+    }
+
+    .light-text {
+    margin-top: 20px;
+    font-size: 0.9em;
+    color: #dfe6e9;
+    opacity: 0.8;
+    }
+  </style>
+</head>
+
+<audio id="bgMusic" autoplay loop muted>
+  <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+</script>
+
+
+<body>
+  <!-- Floating Background Elements -->
+  <div class="floating-hearts">
+    <span class="heart">❤️</span>
+    <span class="heart">💖</span>
+    <span class="heart">💕</span>
+    <span class="heart">💗</span>
+    <span class="heart">💓</span>
+    <span class="heart">💞</span>
+    <span class="heart">💘</span>
+    <span class="heart">💝</span>
+  </div>
+  <div class="sparkles">
+    <span class="sparkle">✨</span>
+    <span class="sparkle">⭐</span>
+    <span class="sparkle">🌟</span>
+    <span class="sparkle">✨</span>
+    <span class="sparkle">⭐</span>
+    <span class="sparkle">🌟</span>
+    <span class="sparkle">✨</span>
+    <span class="sparkle">⭐</span>
+  </div>
+
+  
+  <!-- LETTER -->
+  <section class="letter">
+    <h1>Happy 24th Birthday Sayang 🤍</h1>
+    <p>
+      Di umur 24 ini, aku tahu kamu lagi banyak mikir.
+      Tentang masa depan, tanggung jawab, dan hal-hal yang
+      sering kamu pendam sendiri.
+    </p>
+    <p>
+      Website kecil ini aku buat sebagai pengingat:
+      kamu nggak sendirian, dan usahamu berarti.
+    </p>
+    <span class="hint">scroll pelan ya</span>
+  </section>
+
+  <!-- MESSAGES -->
+  <section class="messages">
+    <h2>24 Messages for 24 Years</h2>
+    <div class="cards">
+      <div class="card" data-message="Terima kasih sudah bertahan sejauh ini.">1</div>
+      <div class="card" data-message="Aku bangga sama cara kamu berusaha, meski nggak selalu kelihatan.">2</div>
+      <div class="card" data-message="Kamu nggak harus kuat setiap hari. Capek itu wajar.">3</div>
+      <div class="card" data-message="Pelan juga nggak apa-apa, yang penting jalan.">4</div>
+      <div class="card" data-message="Aku percaya sama kamu, bahkan saat kamu ragu sama diri sendiri.">5</div>
+      <div class="card" data-message="Cara kamu mikir dan bertanggung jawab itu yang aku kagumi.">6</div>
+      <div class="card" data-message="Kamu lebih hebat dari yang sering kamu akui.">7</div>
+      <div class="card" data-message="Kalau dunia lagi ribut, kamu boleh istirahat di aku.">8</div>
+      <div class="card" data-message="Aku suka versi kamu yang apa adanya, bukan yang sok kuat.">9</div>
+      <div class="card" data-message="Terima kasih sudah jadi orang yang konsisten, meski lelah.">10</div>
+      <div class="card" data-message="Aku tahu tekanan umur ini nggak ringan. Kamu nggak sendirian.">11</div>
+      <div class="card" data-message="Semua proses kamu valid, bahkan yang belum kelihatan hasilnya.">12</div>
+      <div class="card" data-message="Kamu nggak harus buru-buru jadi siapa-siapa.">13</div>
+      <div class="card" data-message="Setiap langkah kecil kamu tetap berarti.">14</div>
+      <div class="card" data-message="Aku bangga bilang ke dunia kalau kamu milik aku.">15</div>
+      <div class="card" data-message="Kalau hari ini berat, besok kita hadapi bareng.">16</div>
+      <div class="card" data-message="Kamu pantas dapet hal-hal baik.">17</div>
+      <div class="card" data-message="Aku senang bisa tumbuh bareng kamu.">18</div>
+      <div class="card" data-message="Jangan terlalu keras sama diri sendiri.">19</div>
+      <div class="card" data-message="Kamu cukup, bahkan di hari paling ragu.">20</div>
+      <div class="card" data-message="Terima kasih sudah memilih bertahan, termasuk bertahan sama aku.">21</div>
+      <div class="card" data-message="Aku selalu doain kamu, diam-diam tapi serius.">22</div>
+      <div class="card" data-message="Apa pun versi kamu nanti, aku tetap bangga.">23</div>
+      <div class="card" data-message="Selamat ulang tahun Sayang. Aku ada, hari ini dan seterusnya.">24</div>
+    </div>
+  </section>
+
+  <!-- POPUP MESSAGE -->
+<div class="popup" id="popup">
+  <div class="popup-content">
+    <p id="popupText"></p>
+    <button id="closePopup">OK</button>
+  </div>
+</div>
+<script>
+  const cards = document.querySelectorAll('.card');
+  const popup = document.getElementById('popup');
+  const popupText = document.getElementById('popupText');
+  const closePopup = document.getElementById('closePopup');
+
+  cards.forEach(card => {
+    card.addEventListener('click', () => {
+      const message = card.getAttribute('data-message');
+      popupText.textContent = message;
+      popup.classList.add('active');
+    });
+  });
+
+  closePopup.addEventListener('click', () => {
+    popup.classList.remove('active');
+  });
+
+  // Tutup popup kalau klik area gelap
+  popup.addEventListener('click', (e) => {
+    if (e.target === popup) {
+      popup.classList.remove('active');
+    }
+  });
+</script>
+
+
+  <!-- GALLERY -->
+  <section class="gallery">
+    <h2>Our Memories</h2>
+    <p class="gallery-note">Beberapa potongan kecil yang diam-diam jadi cerita besar.</p>
+    <div class="photos">
+      <div class="memory">
+        <img src="images/1.jpg" alt="Awal">
+        <p class="caption">Awalnya sederhana, tapi rasanya beda.</p>
+      </div>
+      <div class="memory">
+        <img src="images/2.jpg" alt="Terbiasa">
+        <p class="caption">Pelan-pelan, kamu jadi rumah.</p>
+      </div>
+      <div class="memory">
+        <img src="images/3.jpg" alt="Bersama">
+        <p class="caption">Nggak selalu mudah, tapi selalu ditemani.</p>
+      </div>
+      <div class="memory">
+        <img src="images/4.jpg" alt="Tenang">
+        <p class="caption">Sama kamu, dunia bisa lebih pelan.</p>
+      </div>
+      <div class="memory">
+        <img src="images/5.jpg" alt="Sekarang">
+        <p class="caption">Kita di sini. Dan itu cukup.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING -->
+  <section class="closing">
+    <h2>Thank you for being you</h2>
+    <p>
+      Apa pun yang kamu takutin hari ini,
+      aku harap kamu ingat satu hal:
+      kamu tidak berjalan sendiri.
+      Aku di sini, selalu mendukung kamu.</p>
+
+  <script>
+    const music = document.getElementById('bgMusic');
+
+    window.addEventListener('load', () => {
+      music.muted = false;   // buka mute
+      music.volume = 0;     // mulai dari senyap
+
+      let vol = 0;
+      const fadeIn = setInterval(() => {
+        if (vol < 0.3) {    // batas volume (aman & lembut)
+          vol += 0.02;
+          music.volume = vol;
+        } else {
+          clearInterval(fadeIn);
+        }
+      }, 200);
+    });
+  </script>
